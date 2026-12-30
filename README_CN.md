@@ -20,6 +20,12 @@
 
 测评模型：**GPT-6-LUNA（Low Reasoning Effort）**。我特意选择了一个快速、低成本、低推理预算的模型。一方面，我想验证 Breakfree 本身的价值，而不是更昂贵的模型或更多推理 Token 的价值；另一方面，我也想看看 Luna 的能力是否被低估了，或许在一些场景下，我们并不需要升级模型，而是需要改善与模型协作的方式。
 
+#### 测评过程证据，欢迎自己判断结果：
+
+https://chatgpt.com/s/cx_6b357020e2988191a245479c283b2b6b
+
+盲评使用华为云码道，glm-5.3-flash-max,一开始并未放入blind_condition_key.json条件key值，模型没有主观干扰。介于篇幅，测试对话图片我放到了[这里](examples/outputs&results/eval.png).
+
 8 个测试场景 × 2 个条件 × 3 次独立重复，共 48 条输出，采用 AI 盲审评分。
 
 | 评价指标 | A：默认 Codex | B：Codex + Breakfree | 变化 |

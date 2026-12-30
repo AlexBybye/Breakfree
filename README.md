@@ -18,6 +18,11 @@ Yes, it's a prompt about breaking free from prompts. The irony is intentional.
 
 Test model: **GPT-6-LUNA (Low Reasoning Effort)**. I deliberately chose a fast, affordable model with a low reasoning budget for two reasons: to test the value of Breakfree itself rather than a more expensive model or more reasoning tokens, and to explore whether Luna's capabilities are being underestimated. In some situations, perhaps we don't need a more powerful model. We simply need a better way to collaborate with the one we already have.
 
+link of the test&evaluation, welcome judge the result by yourself:
+https://chatgpt.com/s/cx_6b357020e2988191a245479c283b2b6b
+
+The blinded evaluation was conducted by Huawei Cloud Code Path, using glm-5.3-flash-max. Initially, the blind_condition_key.json was not included, so the model had no subjective interference. The picture of the test dialogue is placed [here](examples/outputs&results/eval.png) due to space constraints.
+
 8 test cases × 2 conditions × 3 independent runs = 48 responses, evaluated by a blinded AI reviewer.
 
 | Metric | A: Default Codex | B: Codex + Breakfree | Change |
