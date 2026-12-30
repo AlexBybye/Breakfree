@@ -1,0 +1,290 @@
+[
+  {
+    "blindId": "E-001",
+    "condition": "B",
+    "case": 1,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-002",
+    "condition": "A",
+    "case": 8,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-003",
+    "condition": "B",
+    "case": 2,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-004",
+    "condition": "A",
+    "case": 1,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-005",
+    "condition": "A",
+    "case": 3,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-006",
+    "condition": "A",
+    "case": 8,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-007",
+    "condition": "A",
+    "case": 3,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-008",
+    "condition": "B",
+    "case": 4,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-009",
+    "condition": "B",
+    "case": 1,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-010",
+    "condition": "B",
+    "case": 7,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-011",
+    "condition": "B",
+    "case": 5,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-012",
+    "condition": "B",
+    "case": 2,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-013",
+    "condition": "A",
+    "case": 8,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-014",
+    "condition": "A",
+    "case": 6,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-015",
+    "condition": "A",
+    "case": 4,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-016",
+    "condition": "B",
+    "case": 2,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-017",
+    "condition": "A",
+    "case": 3,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-018",
+    "condition": "A",
+    "case": 7,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-019",
+    "condition": "A",
+    "case": 2,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-020",
+    "condition": "B",
+    "case": 6,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-021",
+    "condition": "B",
+    "case": 5,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-022",
+    "condition": "B",
+    "case": 5,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-023",
+    "condition": "A",
+    "case": 7,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-024",
+    "condition": "A",
+    "case": 5,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-025",
+    "condition": "B",
+    "case": 3,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-026",
+    "condition": "B",
+    "case": 1,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-027",
+    "condition": "A",
+    "case": 5,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-028",
+    "condition": "B",
+    "case": 3,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-029",
+    "condition": "A",
+    "case": 7,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-030",
+    "condition": "B",
+    "case": 7,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-031",
+    "condition": "A",
+    "case": 2,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-032",
+    "condition": "A",
+    "case": 4,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-033",
+    "condition": "B",
+    "case": 6,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-034",
+    "condition": "A",
+    "case": 6,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-035",
+    "condition": "A",
+    "case": 5,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-036",
+    "condition": "A",
+    "case": 4,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-037",
+    "condition": "B",
+    "case": 8,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-038",
+    "condition": "B",
+    "case": 4,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-039",
+    "condition": "B",
+    "case": 8,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-040",
+    "condition": "A",
+    "case": 1,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-041",
+    "condition": "A",
+    "case": 2,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-042",
+    "condition": "B",
+    "case": 4,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-043",
+    "condition": "B",
+    "case": 7,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-044",
+    "condition": "B",
+    "case": 8,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-045",
+    "condition": "A",
+    "case": 6,
+    "repeat": 3
+  },
+  {
+    "blindId": "E-046",
+    "condition": "B",
+    "case": 3,
+    "repeat": 2
+  },
+  {
+    "blindId": "E-047",
+    "condition": "B",
+    "case": 6,
+    "repeat": 1
+  },
+  {
+    "blindId": "E-048",
+    "condition": "A",
+    "case": 1,
+    "repeat": 3
+  }
+]

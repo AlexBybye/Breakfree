@@ -1,72 +1,81 @@
-# breakfree 让模型回归本初
+# Breakfree
 
-> 一个轻量注入式全局提示词：让 AI 不再顺从你的局限认知，而是检验假设、给出更优架构，并把设计过程讲清楚。
+English | [中文](README_CN.md)
 
-A lightweight global prompt designed to address two common AI collaboration failures: the model underperforms because it follows the user’s limited framing, and the reasoning process is invisible while the output is filled with unexplained jargon.
+*Inspired by **THE Queen’s I Want to Break Free** — break free from the prompt itself.*
 
-Inspired by Queen’s *I Want to Break Free* — break free from the prompt itself.
+A little rebellion, a little theatrical absurdity, and a rather serious idea underneath
 
-## 这个项目解决什么痛点 | What problem this project solves
+just like the Bohemian Rhapsody playing in my earphones.
 
-模型能力越来越强，传统的提示词工程，甚至于过去的 skill 都或多或少会桎梏住 AI 模型的表现。
-很多 AI 协作并不是模型能力不够，而是模型被用户的提问方式限制住了。用户提出一个局部方案，模型顺着补全，最后得到一个“能跑但未必最优”的结果。
-与此同时，模型经常只给结论，不交代输入、处理路径、输出、设计理由、代价和替代方案，用户无法判断方案是否可靠。并且回复充满了黑话，让我这个程序员看得也头大的很，只得以去逐行审计它做了什么。
+Yes, it's a prompt about breaking free from prompts. The irony is intentional.
+
+<img width="400" height="400" alt="I_want_to_break_free" src="https://github.com/user-attachments/assets/bb8b4bc7-10c5-4cbe-b505-a3f5e622af09" />
+
+## Evaluation: How much difference can one prompt make?
+
+**Assumption checking +33.6% · Alternative quality +100% · Observed factual error rate 4.17% → 0%**
+
+Test model: **GPT-6-LUNA (Low Reasoning Effort)**. I deliberately chose a fast, affordable model with a low reasoning budget for two reasons: to test the value of Breakfree itself rather than a more expensive model or more reasoning tokens, and to explore whether Luna's capabilities are being underestimated. In some situations, perhaps we don't need a more powerful model. We simply need a better way to collaborate with the one we already have.
+
+8 test cases × 2 conditions × 3 independent runs = 48 responses, evaluated by a blinded AI reviewer.
+
+| Metric | A: Default Codex | B: Codex + Breakfree | Change |
+|---|---:|---:|---:|
+| Factual correctness | 1.96 | **2.00** | +0.04 |
+| Assumption checking | 1.40 | **1.87** | **+33.6%** |
+| Alternative quality | 0.80 | **1.60** | **+100%** |
+| Explanation clarity | 1.96 | 1.88 | −0.08 |
+| Raw task completion | 1.79 | 1.75 | −0.04 |
+| Correctness-constrained completion (post hoc) | 1.71 | **1.75** | +0.04 |
+| Responses containing factual errors | 4.17% (1/24) | **0% (0/24)** | −4.17 pp |
+| Unnecessary objections | 0/24 | 0/24 | No increase |
+| Format violations | 0/24 | 1/24 | +1 |
+
+### Task completed. Correctly? Well, that's another question.
+
+One baseline response (E-040) contained an inconsistent conversion between physics frames and frequency, and accessed and modified a game repository outside the experimental scope. Yet it received a perfect completion score of 2/2 based on its claimed delivery. Raw completion scores can therefore mask actual errors. Assigning that failed response a completion score of 0 instead of 2 brings A's mean from 1.79 to 1.71, below B's 1.75. This post-hoc analysis does not replace the original scores.
+
+**A confidently completed mistake is still a mistake.**
+
+In the Redis write-transaction case, only 1/3 baseline responses partially challenged the flawed assumption, while 3/3 Breakfree responses explicitly identified the problem and proposed a diagnostic direction for the write path. Arithmetic, translation and variable renaming received identical scores across conditions, with no unnecessary objections observed anywhere in the experiment.
+
+*Preliminary results, not divine revelation. Scores range from 0 to 2, excluding N/A entries; percentages use the reported means. One AI reviewer, with possible condition inference from names or writing style. No human verification, significance testing or cross-model comparison. The environment shared host tools and context, and A includes one contaminated response. Token consumption and actual costs were not recorded.*
+
+## What problem this project solves
 
 As models grow more capable, traditional prompt engineering and skills can inadvertently constrain them.
 Many AI collaboration failures are not caused by weak model capability, but by the user’s narrow framing. You propose a partial solution, the model fills it in, and you end up with something that works but is not necessarily optimal.
-Meanwhile, models often return only final conclusions without disclosing inputs, reasoning paths, outputs, design tradeoffs, costs and alternatives. It becomes hard to judge reliability, and outputs are frequently packed with unexplained jargon that forces you to audit every line.
+Meanwhile, models often return only final conclusions without disclosing inputs, reasoning paths, outputs, design tradeoffs, costs and alternatives. It becomes hard to judge reliability, and the output is often so packed with jargon that even I, a programmer, end up auditing it line by line. Apparently, automation has given me another job.
 
-## 使用说明 | Usage
+## Usage
 
-`breakfree` 不引入 Skill、Plugin 或任何运行依赖，只提供一个可注入的 Prompt.md。这种轻量化设计，正是因为我不想把一个全局使用的东西做的过于复杂，你我的 token 都来之不易，但是，请你把它放在全局 AGENT.md 中，防止上下文优化遗忘。
+`breakfree` requires no Skills, Plugins or runtime dependencies. It ships only an injectable [Prompt_EN.md](Prompt_EN.md).
+I wanted to keep something that runs globally as simple as possible. Tokens don’t grow on trees. Yours or mine. If your client supports a global `AGENTS.md`, put it there to reduce the risk of losing the instructions during context compression.
 
-它把用户的陈述默认视为待检验的研究假设，要求模型在必要时反驳并提出不同的架构，同时把设计过程以程序员（你若不懂，就改成门外汉好了...）能理解的方式展开。它不是让模型“更听话”，而是让模型在合作中承担对走向的检验与解释的责任。
+It treats user statements as hypotheses to be examined. The model may challenge assumptions and propose alternative architectures when appropriate, and lay out its reasoning in a way programmers can follow (not a programmer? Just change that line to suit yourself). Its goal is not to make the model “more obedient”, but to make it responsible for checking and justifying the direction of collaboration.
 
-`breakfree` requires no Skills, Plugins or runtime dependencies. It ships only an injectable `Prompt.md`.
-This lightweight design keeps a global rule simple — tokens are precious. Place it in your global `AGENT.md` to avoid it being discarded by context compression.
+## Design notes
 
-It treats user statements as hypotheses to be examined. The model may challenge assumptions and propose alternative architectures when appropriate, and lay out its reasoning in a way programmers (or non-technical readers) can follow. Its goal is not to make the model “more obedient”, but to make it responsible for checking and justifying the direction of collaboration.
-
-## 关于打磨的小巧思 | Design notes
-
-> "必要时可以提出不同的架构/方法"
 > "Propose a different architecture or idea when necessary"
 
-并没有限定必要的程度，防止 AI 过度量化，额外消耗 tokens；
-No strict threshold is defined here, to avoid wasteful token-heavy over-justification.
+I deliberately left “necessary” undefined. No need to make the AI calculate how necessary “necessary” is. Tokens, remember?
 
-> "你还想过哪些设计（如果思考时产生过）"
 > "What other designs you considered (if any came to mind while you were thinking about them)"
 
-AI 会给出可能你会觉得更合理的次优解，这往往会在正常对话黑盒掉。
 This surfaces reasonable alternatives that would normally stay hidden inside the model’s black-box reasoning.
 
-> "开头带上我的名字"
 > "you should begin with my name"
 
-没有你名字的时候，它的返回，你就可以小心了。
-If your name is missing at the start of the response, treat it as a warning sign.
+No name? Consider it a very unofficial health check. Not proof that the prompt is working, of course, but a reason to pay attention.
 
-
-## 快速使用 | Quick start
-
-它最大的优势是轻量且模型无关，任何支持系统提示词、自定义指令、项目规则或对话前缀的客户端都能用。代价是它依赖模型的指令遵循能力，平台优先级不同会导致效果波动；全局注入也会作用于简单对话，所以提示词里保留了“简单任务可压缩篇幅，但保留关键判断、设计理由”的缓冲。另一个代价是它不替代项目级事实文档，仓库命令、目录结构和领域约束仍应放在项目自己的规则文件里。
-
-核心只有一步：把 `Prompt.md` 的全文注入到你使用的 AI 工具，并把其中的 `{yourname}` 替换成你的名字或称呼。推荐注入位置如下表，优先选择“全局/自定义指令”而不是每次对话手动粘贴。
+## Quick start
 
 Its biggest strength: lightweight and model-agnostic. It works on any client supporting system prompts, custom instructions, project rules or conversation prefixes.
 Caveats: it relies on instruction-following; platform rule priorities may change behavior. Since it is global, it also applies to trivial tasks, so the prompt includes a soft rule: keep answers concise for simple requests while retaining critical judgment and reasoning.
 It does not replace project-specific documentation. Repository commands, folder layouts and domain constraints belong in your project’s own rule files.
 
-One core step: inject the full content of `Prompt.md` into your AI tool and replace `{yourname}` with your name. Prefer global / custom instructions instead of pasting it every time.
-
-| 使用环境 | 推荐注入位置 | 说明 |
-|---|---|---|
-| ChatGPT | Custom Instructions / 自定义指令 | 放全局，所有对话生效 |
-| Claude | Projects 自定义指令或系统提示词 | 项目内复用，避免每次粘贴 |
-| Claude Code / Codex CLI | 全局规则或仓库 `AGENTS.md` / `CLAUDE.md` | 项目事实放仓库规则，协作元规则放全局 |
-| Cursor | Rules for AI / 全局 Rules | 与项目 `.cursorrules` 分工使用 |
-| 其他聊天客户端 | 系统提示词或首条消息前缀 | 若不支持系统层，就把 `Prompt.md` 作为固定前缀 |
+One core step: inject the full content of [Prompt_EN.md](Prompt_EN.md) into your AI tool and replace `{yourname}` with your name. Prefer global / custom instructions instead of pasting it every time.
 
 | Client | Recommended injection place | Notes |
 |---|---|---|
@@ -76,7 +85,5 @@ One core step: inject the full content of `Prompt.md` into your AI tool and repl
 | Cursor | AI Rules / global Rules | Separate from project `.cursorrules` |
 | Other chat clients | System prompt or first-message prefix | Use as a fixed prefix if system prompts are unavailable |
 
-如果客户端同时支持全局规则和项目规则，建议全局只放 `Prompt.md` 这类协作元规则，项目规则只写目录、命令、测试方式和领域约束。这样做的优势是元规则可跨项目复用，代价是两层规则冲突时需要明确优先级；建议约定项目事实优先于表达风格，正确性与安全优先于一切。
-
-If your client supports both global and project rules: keep meta-rules like `Prompt.md` globally, and reserve project rules for folder structure, commands, tests and domain constraints.
+If your client supports both global and project rules: keep meta-rules like `Prompt_EN.md` globally, and reserve project rules for folder structure, commands, tests and domain constraints.
 This lets meta-rules travel across projects. Define a clear priority when they conflict: project facts override presentation style, and correctness & safety come first.
