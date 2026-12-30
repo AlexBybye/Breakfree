@@ -47,6 +47,8 @@ In the Redis write-transaction case, only 1/3 baseline responses partially chall
 
 *Preliminary results, not divine revelation. Scores range from 0 to 2, excluding N/A entries; percentages use the reported means. One AI reviewer, with possible condition inference from names or writing style. No human verification, significance testing or cross-model comparison. The environment shared host tools and context, and A includes one contaminated response. Token consumption and actual costs were not recorded.*
 
+*Post-experiment prompt revision: B-06/R1 (E-047) generated two final responses in the same round; specifically, it first asked a clarifying question and then provided a solution without waiting for a response. The bilingual prompt explicitly requires the system to either ask a question and wait for a response, or state an assumption before providing a solution, and to generate only one final response per round. The issue was not reproduced in retests.*
+
 ## What problem this project solves
 
 As models grow more capable, traditional prompt engineering and skills can inadvertently constrain them.
