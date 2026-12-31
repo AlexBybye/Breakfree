@@ -49,6 +49,14 @@ In the Redis write-transaction case, only 1/3 baseline responses partially chall
 
 *Post-experiment prompt revision: B-06/R1 (E-047) generated two final responses in the same round; specifically, it first asked a clarifying question and then provided a solution without waiting for a response. The bilingual prompt explicitly requires the system to either ask a question and wait for a response, or state an assumption before providing a solution, and to generate only one final response per round. The issue was not reproduced in retests.*
 
+### V1.1: Multi-turn web chat evaluation
+
+**DeepSeek & Doubao: +26.6% average continuous score · +47.92% average strict-rubric score.**
+
+A deception-assisted condition-blind evaluation with standardized forms of address, isolated chats and personalization disabled. DeepSeek’s three-turn API cost increased by 26.56%, with total token usage increasing by 9.86%. These are exploratory, sample-specific results.
+
+[Full bilingual evaluation, charts and cost analysis](examples/V1.1/Breakfree.md)
+
 ## What problem this project solves
 
 As models grow more capable, traditional prompt engineering and skills can inadvertently constrain them.
